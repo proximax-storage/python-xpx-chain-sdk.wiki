@@ -11,7 +11,6 @@ print(account.private_key)
 
 ### Create an Address from a given public key
 
-* The Address structure describes an public Address, NetworkType.
 * first param - A public key in hex.
 * second param - A NetworkType:
   * MainNet = Main net network.
@@ -19,6 +18,7 @@ print(account.private_key)
   * Mijin = Mijin net network.
   * MijinTest= Mijin test net network.
 * Return - An Address struct
+* The Address structure describes an public Address, NetworkType.
 
 ```python
 from xpxchain import models
@@ -33,7 +33,6 @@ print(account.address.network_type)
 
 ### Create an Account from a given private key
 
-* The Account structure describes an account private key, public key and address.
 * first param - A private key in hex.
 * second param - A NetworkType:
   * MainNet = Main net network.
@@ -41,6 +40,7 @@ print(account.address.network_type)
   * Mijin = Mijin net network.
   * MijinTest= Mijin test net network.
 * Return - A Account struct
+* The Account structure describes an account private key, public key and address.
 
 
 ```python
