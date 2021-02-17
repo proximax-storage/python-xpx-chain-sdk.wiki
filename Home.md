@@ -1,2 +1,2 @@
 ### Proximax Sirius SDK for Golang
-![](https://cdn-images-1.medium.com/max/800/1*7V6dswj9R8S1gRESoONLUg.png)
+![](https://raw.githubusercontent.com/proximax-storage/python-xpx-chain-sdk/master/doc/ProximaX%20-%20Sirius%20Chain%20-%20Python%20-%20SDK.png)
