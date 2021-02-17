@@ -3,7 +3,7 @@
 ```python
 from xpxchain import models
 
-account = models.PublicAccount.generate_new_account(models.NetworkType.MIJIN_TEST)
+account = models.Account.generate_new_account(models.NetworkType.MIJIN_TEST)
 
 print(account.public_key)
 print(account.private_key)
