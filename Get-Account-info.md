@@ -42,6 +42,8 @@ with client.AccountHTTP(ENDPOINT) as http:
     accounts = http.get_accounts_info([alice.address, bob.address])
     print(accounts)
 ```
+
+
 ### Get confirmed transactions information
 
 Gets an array of confirmed transaction for which an account is signer or recipient.
