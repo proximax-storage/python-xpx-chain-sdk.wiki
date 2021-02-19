@@ -50,7 +50,7 @@ with client.MosaicHTTP(ENDPOINT) as http:
 ### Get information for mosaic linked to namespace
 
 - Following parameters required:
-  - **AssetId** - namespace id which mosaic linked to
+  - **NamespaceId** - namespace id which mosaic linked to
 
 ```python
 from xpxchain import models
