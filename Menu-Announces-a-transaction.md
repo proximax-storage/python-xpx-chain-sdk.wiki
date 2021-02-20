@@ -6,7 +6,7 @@ not yet accepted by the network. At this point, it's not clear
 if it will get included in a block. Never rely on a transaction
 which has the state unconfirmed.
 
-### [Transfer Transaction](https://github.com/proximax-storage/go-xpx-catapult-sdk/wiki/Transaction-Transfer)
+### [Transfer Transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Transfer)
 
 * Transfer transaction is used to send assets between two accounts. It can hold a message of length 1024.
 
