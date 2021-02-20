@@ -12,6 +12,7 @@ To create Transfer Transaction use **NewTransferTransaction()**.
 from xpxchain import models
 from xpxchain import client
 import os
+import asyncio
  
 ENDPOINT = '//localhost:3000'
 NETWORK_TYPE = models.NetworkType.MIJIN_TEST
@@ -50,5 +51,6 @@ async def announce(tx):
             elif ((m.channel_name == 'confirmedAdded') and (m.message.transaction_info.hash == tx.hash.upper())):
                 return m.message
 
-tx = await announce(signed_tx)
+tx = asyncio.run(announce(signed_tx))
+print(tx)
 ```
