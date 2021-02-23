@@ -5,7 +5,7 @@
 An account can decide to receive transactions only from
 an allowed list of addresses. Similarly, an account can
 specify a list of addresses that don't want to receive transactions from.
-This is done via a **NewAccountPropertiesAddressTransaction()**.
+This is done via a **ModifyAccountPropertyAddressTransaction()**.
 
 ```python
 from xpxchain import models
