@@ -1,3 +1,15 @@
+### Mosaic supply change transaction
+
+Mosaic supply change transaction is used to assign supply to a mosaic.
+This is done via a **NewMosaicSupplyChangeTransaction()**.
+
+- Following parameters are required:
+  - **Mosaic Id** - Mosaic identifier.
+  - **Direction**
+    - `sdk.Increase`
+    - `sdk.Decrease`
+  - **Delta** - The amount of supply to increase or decrease.
+
 ```python
 from xpxchain import models
 from xpxchain import client
