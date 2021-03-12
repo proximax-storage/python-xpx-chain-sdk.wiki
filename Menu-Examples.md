@@ -59,7 +59,6 @@
 ### [Register namespace transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Register-namespace)
 
  - Announce a root namespace
- - Announce a sub namespace
 
 ### [Mosaic definition transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Mosaic-definition)
 
