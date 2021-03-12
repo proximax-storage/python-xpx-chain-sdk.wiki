@@ -6,8 +6,8 @@ This is done via a **NewMosaicSupplyChangeTransaction()**.
 - Following parameters are required:
   - **Mosaic Id** - Mosaic identifier.
   - **Direction**
-    - `sdk.Increase`
-    - `sdk.Decrease`
+    - `models.MosaicSupplyType.INCREASE`
+    - `models.MosaicSupplyType.DECREASE`
   - **Delta** - The amount of supply to increase or decrease.
 
 ```python
