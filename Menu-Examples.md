@@ -83,8 +83,6 @@
 ### [Account properties transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Account-properties)
 
  - Announce a modify address account properties transaction
- - Announce a modify mosaic account properties transaction
- - Announce a modify entity account properties transaction
 
 ### [Modify metadata transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Modify-metadata)
 
