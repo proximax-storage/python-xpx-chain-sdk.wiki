@@ -21,6 +21,7 @@
 
 - Get mosaic information.
 - Get mosaic information for array of mosaics
+- Get information for mosaic linked to namespace
 
 ### [Namespace gets](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Get-Namespace-info)
 
