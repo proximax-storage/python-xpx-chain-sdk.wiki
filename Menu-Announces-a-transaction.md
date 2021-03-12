@@ -30,17 +30,13 @@ which has the state unconfirmed.
 
 * Aggregate complete transaction is used to execute multiple transactions from single account at the same time.
 
-### [Aggregate bounded transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Aggregate-bounded)
+### [Aggregate bounded transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Aggregate)
 
 * Aggregate bounded transaction is used to execute multiple transactions from multiple account at the same time.
 
 ### [Account properties transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Account-properties)
 
 * Account properties transaction is used to update properties of account.
-
-### [Modify metadata transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Modify-metadata)
-
-* Modify metadata transaction is used to update metadata for Account, Namespace or Mosaic.
 
 ### [Alias transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Alias)
 
