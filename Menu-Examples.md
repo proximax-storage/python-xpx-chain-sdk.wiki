@@ -84,19 +84,9 @@
 
  - Announce a modify address account properties transaction
 
-### [Modify metadata transaction](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Transaction-Modify-metadata)
-
- - Announce a modify account metadata transaction
- - Announce a modify mosaic metadata transaction
- - Announce a modify namespace metadata transaction
-
 ### [Websocket](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Websocket)
 
  - Subscribe a block
  - Subscribe a confirmedAdded
- - Subscribe a unconfirmedAdded
- - Subscribe a unconfirmedRemoved
  - Subscribe a partialAdded
- - Subscribe a partialRemoved
- - Subscribe a cosignature
  - Subscribe a status
