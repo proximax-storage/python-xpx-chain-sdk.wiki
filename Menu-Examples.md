@@ -37,7 +37,6 @@
 - Get an array of BlockInfo for a given block height and limit.
 - Get transactions from a block.
 - Get the current score of the chain.
-- Get the storage information.
 
 ### [Network gets](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Get-Network-info)
 
