@@ -9,10 +9,6 @@
 - Get AccountInfo for an account.
 - Get AccountInfos for multiple accounts.
 - Get confirmed transactions information.
-- Get incoming transactions information.
-- Get outgoing transactions information.
-- Get unconfirmed transactions information.
-- Get multisig account information.
 
 ### [Transaction gets](https://github.com/proximax-storage/python-xpx-chain-sdk/wiki/Get-Transactions-info)
 
