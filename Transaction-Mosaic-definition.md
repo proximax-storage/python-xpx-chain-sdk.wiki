@@ -6,7 +6,7 @@ This is done via a **NewMosaicDefinitionTransaction()**.
 
 - Following parameters are required:
   - **Nonce** - TODO
-  - **Public Key** - public key of future mosaic owner
+  - **Private Key** - Private key of the mosaic owner. Mosaic rental fees will be paid from this account.
   - **Mosaic properties**:
       - supply mutable - The creator can choose between a definition
       that allows a mosaic supply change at a later point or a
@@ -25,35 +25,42 @@ This is done via a **NewMosaicDefinitionTransaction()**.
 ```python
 from xpxchain import models
 from xpxchain import client
+from xpxchain import errors
 import os
 import asyncio
- 
-ENDPOINT = '//localhost:3000'
-NETWORK_TYPE = models.NetworkType.MIJIN_TEST
-XPX = models.MosaicId(0x0dc67fbe1cad29e3) # XPX
-DIVISIBILITY = 10**6
-GENERATION_HASH = '7B631D803F912B00DC0CBED3014BBD17A302BA50B99D233B9C2D9533B842ABDF'
-genesis_private_key = '28FCECEA252231D2C86E1BCF7DD541552BDBBEFBB09324758B3AC199B4AA7B78'
-genesis = models.Account.create_from_private_key(genesis_private_key, NETWORK_TYPE)
 
-alice = models.Account.generate_new_account(NETWORK_TYPE, entropy=lambda x: os.urandom(32))    
-bob = models.Account.generate_new_account(NETWORK_TYPE, entropy=lambda x: os.urandom(32))
+ENDPOINT = "//bctestnet1.brimstone.xpxsirius.io:3000"
+NETWORK_TYPE = models.NetworkType.TEST_NET
+GENERATION_HASH = "56D112C98F7A7E34D1AEDC4BD01BC06CA2276DD546A93E36690B785E82439CA9"
 
-amount = 10000 * DIVISIBILITY
+ACCOUNT_PRIVATE_KEY = "FILL YOUR PRIVATE KEY HERE"
+ACCOUNT = models.Account.create_from_private_key(ACCOUNT_PRIVATE_KEY, NETWORK_TYPE)
 
-tx = models.TransferTransaction.create(
-    deadline=models.Deadline.create(),
-    recipient=alice.address,
-    network_type=NETWORK_TYPE, 
-    mosaics=[models.Mosaic(XPX, amount)]
+NONCE = models.MosaicNonce.create_random()
+MOSAIC_ID = models.MosaicId.create_from_nonce(NONCE, ACCOUNT)
+DIVISIBILITY = 0
+DURATION = 10000
+MOSAIC_PROPERTIES = models.MosaicProperties.create(
+  supply_mutable=True,
+  transferable=True,
+  divisibility=DIVISIBILITY,
+  duration=DURATION
 )
 
-signed_tx = tx.sign_with(genesis, GENERATION_HASH)
+tx = models.MosaicDefinitionTransaction.create(
+  deadline=models.Deadline.create(),
+  nonce=NONCE,
+  mosaic_id=MOSAIC_ID,
+  mosaic_properties=MOSAIC_PROPERTIES,
+  network_type=NETWORK_TYPE
+)
+
+signed_tx = tx.sign_with(ACCOUNT, GENERATION_HASH)
 
 async def announce(tx):
-    signer = models.PublicAccount.create_from_public_key(tx.signer, NETWORK_TYPE)
-    
-    async with client.Listener(f'{ENDPOINT}/ws', network_type=NETWORK_TYPE) as listener:
+  signer = models.PublicAccount.create_from_public_key(tx.signer, NETWORK_TYPE)
+
+  async with client.Listener(f'{ENDPOINT}/ws', network_type=NETWORK_TYPE) as listener:
         await listener.confirmed(signer.address)
         await listener.status(signer.address)
         
@@ -68,19 +75,5 @@ async def announce(tx):
 
 tx = asyncio.run(announce(signed_tx))
 
-nonce = models.MosaicNonce(123)
-mosaic_id = models.MosaicId.create_from_nonce(nonce, alice)
-
-tx = models.MosaicDefinitionTransaction.create(
-    deadline=models.Deadline.create(),
-    network_type=NETWORK_TYPE,
-    nonce=nonce,
-    mosaic_id=mosaic_id,
-    mosaic_properties=models.MosaicProperties(0x3, 3),
-)
-
-signed_tx = tx.sign_with(alice, GENERATION_HASH)
-
-tx = asyncio.run(announce(signed_tx))
 print(tx)
 ```
